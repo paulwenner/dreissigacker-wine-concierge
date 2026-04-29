@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.paulwenner/dreissigacker-wine-concierge",
+  "title": "Dreissigacker Wine Concierge",
+  "description": "Wine recommendations, food pairings & B2B contact for Weingut Dreissigacker, Rheinhessen.",
+  "repository": {
+    "url": "https://github.com/paulwenner/dreissigacker-wine-concierge",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dreissigacker-mcp.jollystone-6dcd657d.westeurope.azurecontainerapps.io/mcp"
+    }
+  ]
+}

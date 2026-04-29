@@ -6,6 +6,7 @@
  * for Weingut Dreissigacker (Bechtheim, Rheinhessen).
  */
 import express from "express";
+import rateLimit from "express-rate-limit";
 import { McpServer, WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { recommendWine, foodPairing, getB2BContact } from "./tools.js";
@@ -14,7 +15,7 @@ const PORT = parseInt(process.env.PORT ?? "3000", 10);
 function registerTools(server) {
     server.registerTool("dreissigacker_recommend_wine", {
         description: "Recommend Dreissigacker wines based on style, food pairing, occasion, or budget. " +
-            "Returns matching wines from the portfolio with descriptions, prices, and tasting notes. " +
+            "Returns matching wines from the portfolio across 4 tiers (Entry to Grand Cru). " +
             "Empfiehlt Dreissigacker-Weine basierend auf Stil, Speise, Anlass oder Budget.",
         inputSchema: z.object({
             style: z.string().optional().describe("Wine style preference, e.g. 'fresh Riesling', 'full-bodied white', 'biodynamic'"),
@@ -103,6 +104,22 @@ app.use((_req, res, next) => {
     }
     next();
 });
+// Rate limiting – 60 requests per minute per IP
+const limiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 60,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        jsonrpc: "2.0",
+        error: {
+            code: -32000,
+            message: "Rate limit exceeded. Max 60 requests per minute. / Ratenlimit überschritten. Max 60 Anfragen pro Minute.",
+        },
+        id: null,
+    },
+});
+app.use("/mcp", limiter);
 // .well-known/mcp.json – discovery
 app.get("/.well-known/mcp.json", (_req, res) => {
     res.json({

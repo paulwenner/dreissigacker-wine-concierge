@@ -1,0 +1,10 @@
+{
+  "mcpServers": [
+    {
+      "name": "dreissigacker-wines",
+      "url": "https://dreissigacker-mcp.jollystone-6dcd657d.westeurope.azurecontainerapps.io/mcp",
+      "description": "Dreissigacker biodynamic wines from Rheinhessen – wine recommendations, food pairings, and B2B contact",
+      "version": "1.0.0"
+    }
+  ]
+}
